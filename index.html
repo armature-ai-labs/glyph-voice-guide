@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111110">
+<title>Glyph Voice Setup Guide</title>
+<meta name="claude:search" content="A kid-friendly, step-by-step picture guide from Armature AI Labs for setting up a Glyph C6 voice recorder kit: loading firmware from Chrome, joining Wi-Fi and recording speech to text on an Android phone. Numbered procedures with real screenshots, a dithered black-and-bone illustration, tick boxes and copy buttons. Like a lab field manual or setup walkthrough.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Armature AI Labs editorial — calm, exact, credible; still written so a 10-year-old can follow
+   IDEA: a field manual from a robotics lab — numbered procedures, real screen captures, nothing decorative
+   PICTURE: three-tone ordered-dither scene of the board sending your voice to a phone, orange only on the record lights
+   COLOUR and TYPE: Ink #111110 / White / Bone #EDE6D6, Signal orange for numbers and kickers; Instrument Serif italic + Space Mono
+   LAYOUT: near-black hero, hairline progress bar and part links, one reading column of procedures, help last */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111110);--ink:light-dark(#111110,#EDE6D6);--soft:light-dark(#6b6862,#bcbcb7);--line:light-dark(#111110,#6b6862);--hair:light-dark(#d9d6cf,#2c2b29);--acc:light-dark(#B4501F,#E0703A);--tint:light-dark(#f6f3ec,#1b1a19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Space Mono",ui-monospace,Menlo,monospace;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+a{color:var(--acc);overflow-wrap:anywhere;text-underline-offset:3px}code{overflow-wrap:anywhere}
+.terminal-example{margin:14px 0;padding:12px 16px;border:1px solid var(--hair);background:#111110;color:#EDE6D6;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#111110;color:#EDE6D6;padding:clamp(32px,6vw,80px) max(5vw,16px)}
+.hero-in{max-width:1160px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .kick{color:#E0703A;font-size:13px;margin:0 0 14px}
+.hero h1{font-size:clamp(42px,6vw,72px);color:#EDE6D6}
+.hero p{font-size:15px;color:#bcbcb7;max-width:36em;margin:18px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{border:1px solid #6b6862;padding:3px 10px;font-size:13px;color:#bcbcb7}
+.hero .art{width:100%;height:auto;display:block;image-rendering:pixelated}
+.pick{margin-top:28px;border-top:1px solid #6b6862;padding-top:18px;max-width:460px}
+.pick b{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:24px;line-height:1.15;display:block;color:#EDE6D6}
+.pick b i{font-family:"Space Mono",monospace;font-style:normal;font-size:13px;color:#E0703A;margin-right:8px;vertical-align:3px}
+.pick .btns{display:flex;gap:8px;margin:10px 0 6px}
+.pick .opt{flex:1 1 0;display:grid;place-items:center;text-align:center;text-decoration:none;color:#EDE6D6;border:1px solid #EDE6D6;padding:8px 6px;font:700 clamp(13px,3.8vw,15px)/1.2 "Space Mono",monospace;min-height:48px}
+.pick .opt{background:#EDE6D6;color:#111110}
+.pick small{font-size:12px;color:#bcbcb7}
+.pick>div+div{margin-top:14px}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr}.hero .art{max-width:420px;margin:auto}.pick{max-width:none}}
+</style>
+<header class="hero">
+ <div class="hero-in">
+  <div>
+   <p class="kick">Armature AI Labs · Glyph Voice kit</p>
+   <h1>Make your Glyph board turn talking into typing</h1>
+   <p>Follow the numbered steps one by one. Every step has a picture of what your screen should look like. Tick each step when it's done.</p>
+   <div class="meta"><span>No coding</span><span>7 parts</span></div>
+   <div class="pick"><div><b><i>1</i>What loads the board?</b><div class="btns"><span class="opt">Laptop</span></div></div><div><b><i>2</i>What will you record with?</b><div class="btns"><span class="opt">Android phone</span></div></div><small>Any laptop with Chrome or Edge works. You'll also need an Android phone for the app.</small></div>
+  </div>
+  <img class="art" src="img/hero-dither.png" width="1040" height="660" alt="Dithered drawing: a Glyph board with a microphone sends your voice over Wi-Fi to a phone, which shows it as words">
+ </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar-in{max-width:860px;margin:auto;padding:10px max(4vw,16px);display:flex;gap:14px;align-items:center}
+.track{flex:1;height:6px;background:var(--hair);overflow:hidden}
+.fill{height:100%;width:0;background:var(--acc);transition:width .4s}
+.count{font-size:13px;white-space:nowrap}
+.parts{display:flex;gap:6px;overflow-x:auto;max-width:860px;margin:auto;padding:0 max(4vw,16px) 10px;scrollbar-width:none}
+.parts a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--hair);padding:3px 10px;font-size:13px}
+.parts a:hover,.parts a:focus-visible{border-color:var(--ink)}
+@media(min-width:701px){.parts{flex-wrap:wrap;overflow:visible}}
+@media(max-width:900px){.bar{position:static}}
+</style>
+<nav class="bar" aria-label="Progress and parts">
+ <div class="bar-in"><div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div><span class="count" id="count">0 of 0 steps done</span></div>
+ <div class="parts scroll">
+  <a href="#need">What you need</a><a href="#file">1 Get the file</a><a href="#flash">2 Load it</a><a href="#hello">3 Say hello</a><a href="#name">4 Name it</a><a href="#wifi">5 Wi-Fi</a><a href="#address">6 Address</a><a href="#record">7 Record</a><a href="#words">Magic words</a><a href="#help">Help!</a>
+ </div>
+</nav>
+
+<style>
+main{max-width:860px;margin:auto;padding:0 max(4vw,16px) 72px}
+.part{padding-top:56px}
+.part>h2{font-size:clamp(34px,5vw,48px);display:flex;gap:14px;align-items:baseline}
+.part>h2 b{font:700 15px "Space Mono",monospace;font-style:normal;color:var(--acc);flex:none}
+.part>p{color:var(--soft);margin:10px 0 0}
+.step{border-top:1px solid var(--line);padding:22px 0 8px;margin-top:22px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px}
+.num{grid-row:span 3;font:700 30px/1 "Space Mono",monospace;color:var(--acc)}
+.step.done .num::after{content:" \2713";font-size:18px}
+.step h3{font-size:clamp(24px,3.4vw,30px);align-self:center}
+.step .body p{margin:8px 0}
+.step .body ul,.step .body ol{margin:8px 0;padding-left:22px}
+.step .body li{margin:4px 0}
+.step img{width:100%;height:auto;display:block;border:1px solid var(--line);margin-top:12px;cursor:zoom-in;background:#000}
+.cap{font-size:13px;color:var(--soft);margin-top:8px}
+.tick{display:inline-flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;cursor:pointer;min-height:44px}
+.tick input{width:22px;height:22px;accent-color:var(--acc);cursor:pointer}
+.type{display:inline-flex;align-items:center;gap:6px;max-width:100%;border:1px solid var(--line);padding:1px 3px 1px 8px;font:700 15px "Space Mono",monospace;overflow-wrap:anywhere;vertical-align:middle}
+.type button{flex:none;border:0;background:var(--ink);color:var(--bg);font:400 11px "Space Mono",monospace;padding:4px 7px;cursor:pointer;min-height:26px}
+.key{display:inline-block;border:1px solid var(--ink);border-bottom-width:3px;padding:0 7px;font-weight:700;font-size:13px;white-space:nowrap}
+.note{border-left:3px solid var(--acc);background:var(--tint);padding:10px 14px;margin-top:12px}
+.note>b:first-child{color:var(--acc)}
+.good{border-left:3px solid var(--ink);background:var(--tint);padding:10px 14px;margin-top:12px}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--hair)}
+th{font-weight:400;color:var(--soft);border-bottom-color:var(--line)}
+td:first-child{font-weight:700;white-space:nowrap}
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0;margin-top:18px;border-top:1px solid var(--line)}
+.need div{border-bottom:1px solid var(--hair);padding:14px 16px 14px 0;font-size:14px;color:var(--soft)}
+.need b{display:block;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:24px;color:var(--ink)}
+.foot{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--soft)}
+.foot strong{color:var(--ink)}
+@media(max-width:600px){.step{grid-template-columns:44px minmax(0,1fr);gap:4px 10px}.num{grid-row:auto;font-size:24px}.step .body{grid-column:1/-1}}
+</style>
+<main>
+
+<section class="part" id="need">
+ <h2>Before you start</h2>
+ <p>Gather these things. Ask a grown-up to help with the home Wi-Fi password.</p>
+ <div class="need">
+  <div><b>Glyph C6 board</b>The small dark board with a BOOT and a RESET button.</div>
+  <div><b>Microphone soldered on</b>Make sure the microphone is soldered to the board. Pins that are only pushed in won't pick up your voice.</div>
+  
+  <div><b>USB-C cable</b>One that carries data, not only charging.</div>
+  <div><b>Laptop with Chrome</b>Any Mac or Windows laptop with Chrome or Edge. Safari won't work.</div>
+  <div><b>Android phone</b>Android 8 or newer, with about 1 GB free, for the GLYPH VOICE app.</div>
+  <div><b>Home Wi-Fi (2.4 GHz)</b>If you see two networks, use the one without "5G".</div>
+ </div>
+</section>
+
+<section class="part" id="file">
+ <h2><b>Part 1</b> Download the brain file</h2>
+ <p>This file is the program that makes the board a voice recorder.</p>
+ <div class="step" data-id="file-1"><div class="num">1</div><h3>Get the version 0.12.0 files</h3>
+  <div class="body">
+   <ol><li>Open <a href="https://github.com/pcbcupid/Glyph-Voice/releases/">github.com/pcbcupid/Glyph-Voice/releases</a>.</li>
+   <li>Find the release called <b>GLYPH VOICE 0.12.0</b> (tag <b>v0.12.0</b>). Click <b>Assets</b> to open its list of files.</li>
+   <li>On the laptop, click <b>glyph-voice-c6-0.12.0.bin</b> to download it.</li>
+   <li>On your <b>Android phone</b>, open the same page and download <b>glyph-voice-0.12.0.apk</b>. That's the app for part 7.</li></ol>
+   <div class="note"><b>Careful:</b> there's a look-alike file ending in <b>-app.bin</b>. Don't use that one. You need <b>glyph-voice-c6-0.12.0.bin</b>, with nothing after the 0.12.0.</div>
+  </div></div>
+</section>
+
+<section class="part" id="flash">
+ <h2><b>Part 2</b> Load the file onto the board</h2>
+ <p>You'll do this in Chrome. Close every other tab that has talked to the board before.</p>
+ <div class="step" data-id="flash-1"><div class="num">2</div><h3>Put the board in "listening" mode</h3>
+  <div class="body"><ol><li>Hold down the <span class="key">BOOT</span> button.</li><li>While holding it, plug the cable into the board and your laptop.</li><li>Let go.</li></ol>
+  <p class="cap">Plug straight into the laptop, not into a hub or adapter.</p></div></div>
+ <div class="step" data-id="flash-2"><div class="num">3</div><h3>Open ESP Tool and pick the slow speed</h3>
+  <div class="body"><p>Go to <a href="https://espressif.github.io/esptool-js/">espressif.github.io/esptool-js</a>. Next to <b>Baudrate</b>, choose <b>115200</b>. Slow is safest.</p>
+  <img src="img/esptool-baud.webp" alt="ESP Tool page with the Baudrate list open, showing 115200 at the bottom" loading="lazy">
+  <p>Leave "WebUSB (CH340)" <b>unticked</b>.</p></div></div>
+ <div class="step" data-id="flash-3"><div class="num">4</div><h3>Connect, erase, then program</h3>
+  <div class="body"><ol>
+   <li>Click <b>Connect</b>. A list pops up. Pick the one with <b>USB JTAG</b>, <b>usbmodem</b> or a <b>COM</b> number (like COM5) in its name.</li>
+   <li>Click <b>Erase Flash</b> and wait until it finishes.</li>
+   <li>In the <b>Flash Address</b> box type <span class="type">0x0<button type="button" data-copy="0x0">Copy</button></span></li>
+   <li>Click <b>Choose File</b> and pick <b>glyph-voice-c6-0.12.0.bin</b>.</li>
+   <li>Click <b>Program</b>. Don't touch the cable until it stops.</li></ol></div></div>
+ <div class="step" data-id="flash-4"><div class="num">5</div><h3>Check for "Hash of data verified"</h3>
+  <div class="body"><p>When it's done, the black box should end like this:</p>
+  <img src="img/flash-success.webp" alt="Console text ending with Hash of data verified, Leaving, Hard resetting via RTS pin" loading="lazy">
+  <div class="good"><b>"Hash of data verified"</b> means it worked. "Hard resetting via RTS pin" is normal, nothing to worry about.</div>
+  <p>Now <b>close this tab</b> so the board is free for the next part.</p>
+  <p class="cap">If you ever load the file again, the board may forget its Wi-Fi. Just redo parts 4 and 5.</p></div></div>
+</section>
+
+<section class="part" id="hello">
+ <h2><b>Part 3</b> Say hello to the board</h2>
+ <p>Now you'll open a window where the board can talk to you in text.</p>
+ <div class="step" data-id="hello-1"><div class="num">6</div><h3>Restart the board normally</h3>
+  <div class="body"><p>Unplug the board and plug it back in. This time <b>don't</b> hold BOOT.</p></div></div>
+ <div class="step" data-id="hello-2"><div class="num">7</div><h3>Open the Serial Terminal and set it up</h3>
+  <div class="body"><p>Go to <a href="https://googlechromelabs.github.io/serial-terminal/">googlechromelabs.github.io/serial-terminal</a>. Set these before connecting:</p>
+  <ul><li><b>Baud rate:</b> 115200</li><li><b>Local echo:</b> unticked</li><li><b>Flush on enter:</b> ticked</li></ul>
+  <p>Click <b>Connect</b> and pick the same port as before. Then press <span class="key">RESET</span> on the board.</p>
+  <pre class="terminal-example" aria-label="Example terminal output">GLYPH VOICE 0.12.0
+3…
+2…
+1…</pre>
+  <div class="good">You'll see <b>GLYPH VOICE</b> and a <b>3… 2… 1…</b> countdown. The board is alive!</div>
+  <p class="cap">The words may look messy and jump around. That's normal. You only need to find a few key words.</p></div></div>
+</section>
+
+<section class="part" id="name">
+ <h2><b>Part 4</b> Give the board a name and a password</h2>
+ <p>The board will make its own little Wi-Fi network. You choose its name and password.</p>
+ <div class="step" data-id="name-1"><div class="num">8</div><h3>Start the setup</h3>
+  <div class="body"><ol><li>Click <b>Clear output</b> at the top so the screen is empty.</li><li>Click inside the black area.</li><li>Type <span class="type">WIFI SETUP<button type="button" data-copy="WIFI SETUP">Copy</button></span> and press <span class="key">Enter</span>.</li></ol></div></div>
+ <div class="step" data-id="name-2"><div class="num">9</div><h3>Type a name</h3>
+  <div class="body"><p>It asks you to <b>Choose YOUR BOARD'S hotspot label</b>. Type a short name like <span class="type">glyph1<button type="button" data-copy="glyph1">Copy</button></span> and press <span class="key">Enter</span>.</p>
+  <img src="img/name-prompt.webp" alt="Terminal asking STEP 1/2: Choose YOUR BOARD'S hotspot label" loading="lazy">
+  <p class="cap">Letters and numbers only, no spaces.</p></div></div>
+ <div class="step" data-id="name-3"><div class="num">10</div><h3>Type a password (twice)</h3>
+  <div class="body"><p>It now says <b>STEP 2/2: Enter a private password</b>. Make one up, at least 8 letters or numbers, and press <span class="key">Enter</span>. Then type it again and press <span class="key">Enter</span>.</p>
+  <img src="img/password-prompt.webp" alt="Terminal showing STEP 2/2: Enter a private password for this BOARD'S setup hotspot" loading="lazy">
+  <div class="note"><b>Invisible typing!</b> The letters won't show up while you type. That's on purpose. Just type and press Enter. <b>Write the password down.</b></div></div></div>
+ <div class="step" data-id="name-4"><div class="num">11</div><h3>Look for "CONFIGURATION HOTSPOT READY"</h3>
+  <div class="body"><pre class="terminal-example" aria-label="Example terminal output">Hotspot name/password saved
+CONFIGURATION HOTSPOT READY
+Join Wi-Fi: GLYPH-glyph1-A1B2C3</pre>
+  <div class="good">Find the line <b>Join Wi-Fi: GLYPH-…</b>. That's your board's network name. You're done typing in this window for now, but leave it open.</div></div></div>
+</section>
+
+<section class="part" id="wifi">
+ <h2><b>Part 5</b> Connect the board to your home Wi-Fi</h2>
+ <p>Use any phone (iPhone works too) or a laptop. Anything that can join Wi-Fi and open a web page.</p>
+ <div class="step" data-id="wifi-1"><div class="num">12</div><h3>Join the board's network</h3>
+  <div class="body"><ol><li>Open your phone's <b>Wi-Fi settings</b>.</li><li>Tap the network called <b>GLYPH-glyph1-…</b> (your name will be in the middle).</li><li>Type the password you wrote down.</li><li>If the phone says <b>"No internet"</b>, choose <b>stay connected</b>. That's expected.</li></ol></div></div>
+ <div class="step" data-id="wifi-2"><div class="num">13</div><h3>Open the board's page</h3>
+  <div class="body"><p>On the phone, open Chrome and type this in the address bar:</p>
+  <p><span class="type">192.168.4.1<button type="button" data-copy="http://192.168.4.1/">Copy</button></span></p></div></div>
+ <div class="step" data-id="wifi-3"><div class="num">14</div><h3>Enter your home Wi-Fi</h3>
+  <div class="body"><ol><li><b>Wi-Fi name:</b> your home network, spelled exactly right, capital letters too.</li><li><b>Wi-Fi password:</b> your home password. Ask a grown-up.</li><li>Tap <b>Save and restart</b>.</li></ol>
+  <div class="note"><b>Two rules:</b> use the network <b>without "5G"</b> in its name. And never type your home password in the laptop terminal or share a screenshot of it.</div></div></div>
+ <div class="step" data-id="wifi-4"><div class="num">15</div><h3>Watch the light</h3>
+  <div class="body"><p>Wait about 30 seconds. Switch your phone back to your normal home Wi-Fi.</p>
+  <div class="good">The light on the board <b>blinks, then stays on</b>. Steady light = connected!</div>
+  <table><thead><tr><th>Light</th><th>What it means</th></tr></thead><tbody><tr><td>Blinking</td><td>Still looking for your Wi-Fi. Wait.</td></tr><tr><td>Steady on</td><td>Connected. Go to part 6.</td></tr></tbody></table></div></div>
+</section>
+
+<section class="part" id="address">
+ <h2><b>Part 6</b> Find the board's address</h2>
+ <p>Like a house number, the app needs it to find the board.</p>
+ <div class="step" data-id="addr-1"><div class="num">16</div><h3>Ask the board for its STATUS</h3>
+  <div class="body"><p>Back on the laptop, in the Serial Terminal: if the top button says <b>Connect</b>, click it again. Then type <span class="type">STATUS<button type="button" data-copy="STATUS">Copy</button></span> and press <span class="key">Enter</span>.</p>
+  <pre class="terminal-example" aria-label="Example terminal output">Network connected, IP=192.0.2.10
+Connect Glyph address: 192.0.2.10:8080</pre>
+  <div class="good">Find <b>Connect Glyph address:</b> and the number after it, like <b>192.0.2.10:8080</b>. Write it down. <b>Yours will be different.</b></div></div></div>
+</section>
+
+<section class="part" id="record">
+ <h2><b>Part 7</b> Record on your Android phone</h2>
+ <p>The fun part.</p>
+ <div class="step" data-id="rec-1"><div class="num">17</div><h3>Connect the app</h3>
+  <div class="body"><ol><li>On your Android phone, open <b>glyph-voice-0.12.0.apk</b> (it's in your Downloads) and tap <b>Install</b>. The phone may ask you to allow installing apps from Chrome. Ask a grown-up before saying yes.</li><li>The app works on Android 8 or newer. It also downloads a speech model of about 734 MB, so use Wi-Fi, not mobile data, and check the phone has free space.</li><li>Make sure the phone is on the <b>same home Wi-Fi</b> as the board.</li><li>Open the app, tap <b>Connect Glyph</b>, type your address (with <b>:8080</b> at the end), and tap <b>Connect</b>.</li></ol></div></div>
+ <div class="step" data-id="rec-2"><div class="num">18</div><h3>Press BOOT and talk</h3>
+  <div class="body"><p>Press <span class="key">BOOT</span> once to start. Say something. Press <span class="key">BOOT</span> again to stop.</p>
+  <div class="good">Your words appear as text in the app. You did it!</div>
+  <p class="cap">The app doesn't need permission to use the phone's own microphone. It listens through the board.</p></div></div>
+</section>
+
+<section class="part" id="words">
+ <h2>Magic words for the terminal</h2>
+ <p>Type one of these in the Serial Terminal and press Enter.</p>
+ <table><thead><tr><th>Type</th><th>What it does</th></tr></thead><tbody>
+  <tr><td><span class="type">STATUS<button type="button" data-copy="STATUS">Copy</button></span></td><td>Shows the board's name, address and whether it's recording.</td></tr>
+  <tr><td><span class="type">HELP<button type="button" data-copy="HELP">Copy</button></span></td><td>Shows a list of all the commands.</td></tr>
+  <tr><td><span class="type">WIFI SETUP<button type="button" data-copy="WIFI SETUP">Copy</button></span></td><td>Starts the Wi-Fi setup again, without restarting. Disconnect the app first.</td></tr>
+ </tbody></table>
+</section>
+
+<section class="part" id="help">
+ <h2>Something went wrong?</h2>
+ <p>Find the message that looks like yours.</p>
+ <div class="step" data-id="h1"><div class="num">?</div><h3>"Failed to open serial port"</h3>
+  <div class="body"><img src="img/err-port-busy.webp" alt="ESP Tool console: Failed to execute open on SerialPort: Failed to open serial port" loading="lazy">
+  <p><b>Another tab is using the board.</b> Only one window can talk to it at a time. Close all the other board tabs (ESP Tool, Serial Terminal), unplug, hold BOOT, plug in, and try again. Still stuck? Close Chrome completely (on a Mac, press <span class="key">Cmd</span> + <span class="key">Q</span>), wait 5 seconds, and reopen it. Also close the Arduino IDE or any other app that talks to the board.</p></div></div>
+ <div class="step" data-id="h0"><div class="num">?</div><h3>No board in the Connect list</h3>
+  <div class="body"><p>Check the laptop can see the board at all:</p><p><b>On a Mac:</b> hold <span class="key">Option</span>, click the Apple menu, choose <b>System Information</b>, then click <b>USB</b>. Look for <b>USB JTAG/serial debug unit</b>.</p><p><b>On Windows:</b> right-click the Start button, choose <b>Device Manager</b>, and open <b>Ports (COM &amp; LPT)</b>. Look for <b>USB JTAG/serial debug unit (COM…)</b>, or <b>USB Serial Device (COM…)</b>.</p><p>Not there? The cable is probably charge-only. Try another USB-C cable, straight into the laptop.</p></div></div>
+ <div class="step" data-id="h2"><div class="num">?</div><h3>"Failed to leave compressed flash mode"</h3>
+  <div class="body"><img src="img/err-compressed.webp" alt="ESP Tool console: Error: Failed to leave compressed flash mode failed with status 196,0" loading="lazy">
+  <p><b>The loading didn't finish properly.</b> Go back to step 2: hold BOOT and plug in, choose <b>115200</b>, click <b>Erase Flash</b> first, then Program again.</p></div></div>
+ <div class="step" data-id="h3"><div class="num">?</div><h3>Lots of "invalid header: 0xffffffff"</h3>
+  <div class="body"><img src="img/err-blank.webp" alt="Terminal filled with repeated lines: invalid header: 0xffffffff" loading="lazy">
+  <p><b>The board is empty, not broken.</b> The file didn't stay on it. Load it again from step 2, with Erase Flash first.</p></div></div>
+ <div class="step" data-id="h4"><div class="num">?</div><h3>"The device has been lost"</h3>
+  <div class="body"><p>The cable connection dropped. Click <b>Connect</b> again. If it keeps happening on its own, try another cable or another port on the laptop, and don't use a hub.</p></div></div>
+ <div class="step" data-id="h5"><div class="num">?</div><h3>The light won't stay on after Wi-Fi setup</h3>
+  <div class="body"><p>The board can't join your Wi-Fi. Check the name and password, and make sure it's the 2.4 GHz network (not 5G). Office or school Wi-Fi with a login page won't work. Type <span class="type">WIFI SETUP<button type="button" data-copy="WIFI SETUP">Copy</button></span> in the terminal to try part 4 again.</p></div></div>
+ <div class="step" data-id="h6"><div class="num">?</div><h3>The app can't connect to the board</h3>
+  <div class="body"><ul><li>Check the phone and board are on the <b>same</b> Wi-Fi.</li><li>The address can change after a restart. Type <b>STATUS</b> to get the new one.</li><li>Only one app at a time. Close it on any other phone first.</li><li>Still stuck? Ask a grown-up to turn off <b>"AP isolation"</b> or <b>"client isolation"</b> in the router or hotspot settings. Guest networks often have it on.</li></ul></div></div>
+ <div class="step" data-id="h7"><div class="num">?</div><h3>Recording is silent or sounds scrambled</h3>
+  <div class="body"><p>Check the microphone is <b>soldered</b>, not just pushed in. Then unplug the board and check these three wires most of all:</p>
+  <ul><li><b>SD/DOUT</b> goes to <b>GPIO 23</b></li><li><b>WS/LRCLK</b> goes to <b>GPIO 17</b></li><li><b>SCK/BCLK</b> goes to <b>GPIO 22</b></li></ul></div></div>
+ <div class="step" data-id="h8"><div class="num">?</div><h3>Nothing happens after restarting</h3>
+  <div class="body"><p>The board might be stuck in "listening" mode. Unplug it, make sure you're <b>not</b> pressing BOOT, and plug it back in.</p></div></div>
+ <p class="foot"><strong>Armature AI Labs</strong> · Glyph Voice setup guide. Screenshots were taken on a Mac in Chrome. Some terminal output uses sample values. Official kit guide: <a href="https://learn.pcbcupid.com/guides/kits/glyph-voice">learn.pcbcupid.com/guides/kits/glyph-voice</a> · Project files: <a href="https://github.com/pcbcupid/Glyph-Voice">github.com/pcbcupid/Glyph-Voice</a></p>
+</section>
+</main>
+
+<style>
+dialog{border:0;padding:0;background:transparent;max-width:96vw}
+dialog::backdrop{background:#111110e6}
+dialog img{max-width:96vw;max-height:86vh;display:block}
+dialog button{margin:10px auto 0;display:block;border:1px solid #EDE6D6;padding:10px 22px;font:700 14px "Space Mono",monospace;background:#111110;color:#EDE6D6;cursor:pointer}
+</style>
+<dialog id="zoom" aria-label="Bigger picture"><img id="zimg" alt=""><button type="button" id="zclose">Close</button></dialog>
+
+<script>
+{
+const KEY='glyph-voice-guide-done';
+let done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
+const steps=[...document.querySelectorAll('.step[data-id]')].filter(s=>!/^h\d/.test(s.dataset.id));
+const fill=document.getElementById('fill'),count=document.getElementById('count');
+function update(){
+  const vis=steps.filter(s=>s.offsetParent!==null);
+  const n=vis.filter(s=>done[s.dataset.id]).length;
+  fill.style.width=(vis.length?n/vis.length*100:0)+'%';
+  count.textContent=n===vis.length?'All done!':n+' of '+vis.length+' steps done';
+}
+steps.forEach(s=>{
+  const id=s.dataset.id;
+  const label=document.createElement('label');label.className='tick';
+  const box=document.createElement('input');box.type='checkbox';box.checked=!!done[id];
+  label.append(box,document.createTextNode('I did this step'));
+  s.querySelector('.body').append(label);
+  s.classList.toggle('done',box.checked);
+  box.addEventListener('change',()=>{
+    done[id]=box.checked;s.classList.toggle('done',box.checked);
+    try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+    update();
+  });
+});
+update();
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Select it'}
+  setTimeout(()=>{b.textContent='Copy'},1500);
+}));
+const dlg=document.getElementById('zoom'),zimg=document.getElementById('zimg');
+document.querySelectorAll('.step img').forEach(i=>i.addEventListener('click',()=>{
+  zimg.src=i.src;zimg.alt=i.alt;
+  try{dlg.showModal()}catch(e){}
+}));
+document.getElementById('zclose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+}
+</script>
+</body>
+</html>
